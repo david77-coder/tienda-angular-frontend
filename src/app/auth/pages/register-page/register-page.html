@@ -1,0 +1,40 @@
+
+<form
+[formGroup]="registerForm"
+class="flex flex-col gap-2"
+(ngSubmit)="onSubmit()">
+
+<fieldset class="fieldset bg-gray-900 border-base-300 bg rounded-box w-xs border p-4">
+
+
+  <label class="label">Nombre</label>
+  <input formControlName="fullName" type="text" class=" bg-slate-800 input" placeholder="Nombre completo" />
+
+  <label class=" border-b-amber-200 label">Email</label>
+  <input formControlName="email" type="email" class="bg-slate-800 input w-" placeholder="Correo electrónico" />
+
+  <label class="label">Password</label>
+  <input formControlName="password" type="password" class=" bg-slate-800 input" placeholder="Contraseña" />
+
+</fieldset>
+
+<button type="submit" class="btn btn-secondary">
+  Crea tu cuenta
+</button>
+
+
+</form>
+
+
+@if(hasError()){
+<div role="alert" class="alert alert-error fixed bottom-5 right-32 w-60">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+  <span>Por favor, revise la información ingresada.</span>
+</div>
+}
+
+<p class="text-slate-700">Ya tienes cuenta?
+<a style="cursor: pointer;" routerLink="/auth/login" class="text-secondary">Login</a>
+</p>

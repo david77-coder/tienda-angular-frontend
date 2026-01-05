@@ -1,0 +1,1 @@
+psql 'postgresql://neondb_owner:npg_FnQOG1zharP6@ep-fragrant-unit-a8dfyhma-pooler.eastus2.azure.neon.tech/neondb?sslmode=require&channel_binding=require'

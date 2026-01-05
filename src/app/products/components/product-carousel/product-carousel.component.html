@@ -1,0 +1,37 @@
+<!-- Slider main container -->
+<div class="swiper" #swiperDiv>
+  <!-- Wrapper required por Swiper -->
+  <div class="swiper-wrapper">
+    <!-- Slides dinámicas -->
+    @for (image of images(); track $index) {
+      <div class="swiper-slide">
+        <img
+          [src]="image | productImage"
+          alt="Producto"
+          class="w-full h-full object-cover animate-fadeIn"
+        />
+      </div>
+    }
+
+    @empty {
+      <!-- Slide por defecto si no hay imágenes -->
+      <div class="swiper-slide">
+        <img
+          [src]="null | productImage"
+          alt="Producto"
+          class="w-full h-full object-cover animate-fadeIn"
+        />
+      </div>
+    }
+  </div>
+
+  <!-- Paginación -->
+  <div class="swiper-pagination"></div>
+
+  <!-- Botones de navegación -->
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+
+  <!-- Scrollbar (opcional) -->
+  <div class="swiper-scrollbar"></div>
+</div>
